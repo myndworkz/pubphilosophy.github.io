@@ -18,6 +18,9 @@
   <title>Events & Bookings : Natural Philosophy</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
+    html {
+      scroll-behavior: smooth;
+    }
     body {
       background-color: #fdfbf7;
       background-image: radial-gradient(circle at 80% 20%, rgba(217, 119, 6, 0.08) 0%, transparent 40%),
@@ -93,7 +96,7 @@
         
         <div class="space-y-3">
           <!-- Accordion 1: Machynlleth -->
-          <button onclick="toggleSection('machynlleth')" class="w-full text-left p-3 rounded-xl border border-amber-300 hover:border-amber-500 bg-amber-50/70 hover:bg-amber-100/70 transition-all flex items-center justify-between group focus:outline-none">
+          <button type="button" onclick="toggleSection('machynlleth'); selectLocation('machynlleth', false);" class="w-full text-left p-3 rounded-xl border border-amber-300 hover:border-amber-500 bg-amber-50/70 hover:bg-amber-100/70 transition-all flex items-center justify-between group focus:outline-none">
             <div class="flex items-center space-x-3">
               <div class="w-8 h-8 rounded-full bg-red-700 text-white flex items-center justify-center font-bold text-sm">🏴󠁧󠁢󠁷󠁬󠁳󠁿</div>
               <div>
@@ -103,29 +106,27 @@
             </div>
             <svg id="chevron-machynlleth" class="w-4 h-4 text-stone-500 transition-transform duration-200 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
           </button>
-          <div id="section-machynlleth" class="px-3 pb-3 pt-2 text-xs text-stone-600 space-y-2 leading-relaxed">
-            <p>Reserve a seat on this page for our sessions:</p>
-            <a href="#rsvp-box" class="block font-bold text-amber-800 hover:underline">→ Reserve Your Thursday Seat Below</a>
+          <div id="section-machynlleth" class="px-3 pb-3 pt-2 text-xs text-stone-600 leading-relaxed">
+            <a href="#rsvp-box" onclick="selectLocation('machynlleth', true)" class="block font-bold text-amber-800 hover:underline">→ Reserve your place on the RSVP form</a>
           </div>
 
           <!-- Accordion 2: London -->
-          <button onclick="toggleSection('london')" class="w-full text-left p-3 rounded-xl border border-stone-200 hover:border-amber-400 bg-stone-50/50 hover:bg-amber-50/50 transition-all flex items-center justify-between group focus:outline-none">
+          <button type="button" onclick="toggleSection('london'); selectLocation('london-hoxton', false);" class="w-full text-left p-3 rounded-xl border border-stone-200 hover:border-amber-400 bg-stone-50/50 hover:bg-amber-50/50 transition-all flex items-center justify-between group focus:outline-none">
             <div class="flex items-center space-x-3">
               <div class="w-8 h-8 rounded-full bg-amber-600 text-white flex items-center justify-center font-bold text-sm">🇬🇧</div>
               <div>
                 <h4 class="font-bold text-stone-800 text-sm">London</h4>
-                <p class="text-[10px] text-stone-500">Hoxton Cabin</p>
+                <p class="text-[10px] text-stone-500">Hoxton Cabin • Thursdays 6:30 PM – 8:00 PM</p>
               </div>
             </div>
             <svg id="chevron-london" class="w-4 h-4 text-stone-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
           </button>
-          <div id="section-london" class="hidden px-3 pb-3 pt-2 text-xs text-stone-600 space-y-2 leading-relaxed">
-            <p>Reserve a seat on this page for Hoxton Cabin sessions:</p>
-            <a href="#rsvp-box" onclick="document.getElementById('event-select').value='london-hoxton'" class="block font-bold text-amber-800 hover:underline">→ Book through the portal</a>
+          <div id="section-london" class="hidden px-3 pb-3 pt-2 text-xs text-stone-600 leading-relaxed">
+            <a href="#rsvp-box" onclick="selectLocation('london-hoxton', true)" class="block font-bold text-amber-800 hover:underline">→ Reserve your place on the RSVP form</a>
           </div>
 
           <!-- Accordion 3: Geneva -->
-          <button onclick="toggleSection('geneva')" class="w-full text-left p-3 rounded-xl border border-stone-200 hover:border-amber-400 bg-stone-50/50 hover:bg-amber-50/50 transition-all flex items-center justify-between group focus:outline-none">
+          <button type="button" onclick="toggleSection('geneva')" class="w-full text-left p-3 rounded-xl border border-stone-200 hover:border-amber-400 bg-stone-50/50 hover:bg-amber-50/50 transition-all flex items-center justify-between group focus:outline-none">
             <div class="flex items-center space-x-3">
               <div class="w-8 h-8 rounded-full bg-teal-600 text-white flex items-center justify-center font-bold text-sm">🇨🇭</div>
               <div>
@@ -178,7 +179,6 @@
         </p>
 
         <form id="rsvp-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-4">
-          <!-- Replace with your actual Web3Forms Access Key -->
           <input type="hidden" name="access_key" value="86d69df5-f3c1-4a69-abb8-76070b7ebd8a">
           <input type="hidden" name="subject" value="New Pub Philosophy RSVP">
           <input type="checkbox" name="botcheck" style="display: none;">
@@ -189,9 +189,7 @@
             </label>
             <select id="event-select" name="session" required class="w-full px-3.5 py-2.5 bg-white border border-stone-300 rounded-xl text-sm text-stone-900 font-medium focus:outline-none focus:border-amber-600 focus:ring-2 focus:ring-amber-500/20">
               <option value="machynlleth" selected>Machynlleth — Pub Philosophy (Thursdays, 6:30 PM – 8:00 PM)</option>
-              <option value="london-hoxton">London — Pub Philosophy at Hoxton Cabin</option>
-              <!-- <option value="geneva-mrl">Geneva — Café Philosophy at MRL</option>
-              <option value="geneva-flanagans">Geneva — Pub Philosophy at Flanagan's</option> -->
+              <option value="london-hoxton">London — Pub Philosophy at Hoxton Cabin (Thursdays, 6:30 PM – 8:00 PM)</option>
             </select>
           </div>
 
@@ -242,7 +240,7 @@
         <div class="p-6 bg-amber-50/40 border border-amber-200 rounded-xl space-y-2">
           <h2 class="text-xl font-bold text-stone-900">New Meeting : The Wynnstay Machynlleth</h2>
           <p class="text-xs sm:text-sm">
-             Come and join us on  <strong>Thursday evenings from 6:30 PM to 8:00 PM</strong> for lively, jargon-free inquiry over a pint. Reserve your spot above so we can save enough chairs.
+             Come and join us on <strong>Thursday evenings from 6:30 PM to 8:00 PM</strong> for lively, jargon-free inquiry over a pint. Reserve your spot above so we can save enough chairs.
           </p>
         </div>
 
@@ -291,6 +289,34 @@
       }
     }
 
+    function selectLocation(locationKey, shouldScroll) {
+      const selectEl = document.getElementById('event-select');
+      const rsvpFormEl = document.getElementById('rsvp-form');
+      const confirmationEl = document.getElementById('rsvp-confirmation');
+      const rsvpBox = document.getElementById('rsvp-box');
+
+      if (selectEl) {
+        selectEl.value = locationKey;
+      }
+
+      // If a previous confirmation message was shown, reveal the form again
+      if (rsvpFormEl && rsvpFormEl.classList.contains('hidden')) {
+        rsvpFormEl.classList.remove('hidden');
+        const submitBtn = rsvpFormEl.querySelector('button[type="submit"]');
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Confirm Seat Reservation';
+        }
+      }
+      if (confirmationEl && !confirmationEl.classList.contains('hidden')) {
+        confirmationEl.classList.add('hidden');
+      }
+
+      if (shouldScroll && rsvpBox) {
+        rsvpBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
     const sessionDetails = {
       'machynlleth': {
         title: 'Pub Philosophy — Machynlleth',
@@ -304,28 +330,10 @@
       'london-hoxton': {
         title: 'Pub Philosophy — Hoxton Cabin',
         location: 'Hoxton Cabin, 132 Kingsland Rd, London E2 8DP',
-        description: 'Pub Philosophy discussion session hosted by Dr. Bryn Williams.',
-        dayOfWeek: 4,
+        description: 'Pub Philosophy discussion session hosted by Dr. Bryn Williams (Thursdays, 6:30 PM – 8:00 PM).',
+        dayOfWeek: 4, // Thursday
         startHour: 18,
         startMinute: 30,
-        durationMinutes: 90
-      },
-      'geneva-mrl': {
-        title: 'Café Philosophy — MRL Geneva',
-        location: 'Maison Rousseau et Littérature, Grand-Rue 40, 1204 Genève',
-        description: 'Café Philosophy discussion session hosted by Dr. Bryn Williams.',
-        dayOfWeek: 6, // Saturday
-        startHour: 10,
-        startMinute: 30,
-        durationMinutes: 90
-      },
-      'geneva-flanagans': {
-        title: 'Pub Philosophy — Flanagan\'s Pub',
-        location: 'Flanagan\'s Irish Pub, Rue du Cheval-Blanc 4, 1204 Genève',
-        description: 'Pub Philosophy discussion session hosted by Dr. Bryn Williams.',
-        dayOfWeek: 3, // Wednesday
-        startHour: 19,
-        startMinute: 0,
         durationMinutes: 90
       }
     };
