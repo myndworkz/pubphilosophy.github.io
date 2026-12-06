@@ -120,8 +120,8 @@
             <svg id="chevron-london" class="w-4 h-4 text-stone-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
           </button>
           <div id="section-london" class="hidden px-3 pb-3 pt-2 text-xs text-stone-600 space-y-2 leading-relaxed">
-            <p>Direct RSVP links for Hoxton Cabin sessions:</p>
-            <a href="https://www.hoxtoncabin.com/pubphilosophy" target="_blank" rel="noopener noreferrer" class="block font-bold text-amber-800 hover:underline">→ Hoxton Cabin Official Events</a>
+            <p>Reserve a seat on this page for Hoxton Cabin sessions:</p>
+            <a href="#rsvp-box" onclick="document.getElementById('event-select').value='london-hoxton'" class="block font-bold text-amber-800 hover:underline">→ Book through the portal</a>
           </div>
 
           <!-- Accordion 3: Geneva -->
@@ -189,7 +189,7 @@
             </label>
             <select id="event-select" name="session" required class="w-full px-3.5 py-2.5 bg-white border border-stone-300 rounded-xl text-sm text-stone-900 font-medium focus:outline-none focus:border-amber-600 focus:ring-2 focus:ring-amber-500/20">
               <option value="machynlleth" selected>Machynlleth — Pub Philosophy (Thursdays, 6:30 PM – 8:00 PM)</option>
-              <!-- <option value="london-hoxton">London — Pub Philosophy at Hoxton Cabin</option> -->
+              <option value="london-hoxton">London — Pub Philosophy at Hoxton Cabin</option>
               <!-- <option value="geneva-mrl">Geneva — Café Philosophy at MRL</option>
               <option value="geneva-flanagans">Geneva — Pub Philosophy at Flanagan's</option> -->
             </select>
