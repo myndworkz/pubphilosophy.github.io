@@ -235,6 +235,77 @@
         </div>
       </div>
 
+      <!-- LIVE TABLE TALLY MINI-CHART & VENUE TOPIC BOARDS -->
+      <div id="live-tally-card" class="p-6 sm:p-7 bg-stone-50/90 border border-stone-200 rounded-2xl space-y-6 select-text">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-4">
+          <div>
+            <span class="inline-block text-[10px] font-black uppercase tracking-widest text-teal-900 bg-teal-100 px-2.5 py-0.5 rounded-full">
+              Live Table Tally
+            </span>
+            <h2 class="text-lg sm:text-xl font-black text-stone-900 mt-1">Thursday Headcount &amp; Suggested Topics</h2>
+          </div>
+          <span id="tally-date-badge" class="text-xs font-semibold text-stone-500">
+            Loading tally...
+          </span>
+        </div>
+
+        <!-- Mini Horizontal Bar Chart -->
+        <div class="space-y-4">
+          <!-- Machynlleth Bar -->
+          <div>
+            <div class="flex justify-between items-baseline text-xs sm:text-sm font-bold text-stone-800 mb-1.5">
+              <span class="flex items-center gap-2">
+                <span>🏴󠁧󠁢󠁷󠁬󠁳󠁿</span>
+                <span>The Wynnstay, Machynlleth</span>
+              </span>
+              <span id="count-machynlleth" class="font-black text-red-800">0 seats</span>
+            </div>
+            <div class="w-full h-3.5 bg-stone-200 rounded-full overflow-hidden">
+              <div id="bar-machynlleth" class="h-full bg-red-700 rounded-full transition-all duration-700 ease-out" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- London Hoxton Cabin Bar -->
+          <div>
+            <div class="flex justify-between items-baseline text-xs sm:text-sm font-bold text-stone-800 mb-1.5">
+              <span class="flex items-center gap-2">
+                <span>🇬🇧</span>
+                <span>Hoxton Cabin, London</span>
+              </span>
+              <span id="count-london" class="font-black text-amber-800">0 seats</span>
+            </div>
+            <div class="w-full h-3.5 bg-stone-200 rounded-full overflow-hidden">
+              <div id="bar-london" class="h-full bg-amber-600 rounded-full transition-all duration-700 ease-out" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Venue-Separated Topic Lists -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+          <!-- Machynlleth Topics -->
+          <div class="bg-white border border-stone-200 rounded-xl p-4 space-y-2.5">
+            <h3 class="text-xs font-black uppercase tracking-wider text-red-900 flex items-center gap-1.5 border-b border-stone-100 pb-2">
+              <span>💬</span>
+              <span>Machynlleth Topics on the Table</span>
+            </h3>
+            <ul id="topics-machynlleth" class="space-y-2 text-xs text-stone-700">
+              <li class="italic text-stone-400">No topics pitched yet — add yours above!</li>
+            </ul>
+          </div>
+
+          <!-- Hoxton Cabin Topics -->
+          <div class="bg-white border border-stone-200 rounded-xl p-4 space-y-2.5">
+            <h3 class="text-xs font-black uppercase tracking-wider text-amber-900 flex items-center gap-1.5 border-b border-stone-100 pb-2">
+              <span>💬</span>
+              <span>Hoxton Cabin Topics on the Table</span>
+            </h3>
+            <ul id="topics-london" class="space-y-2 text-xs text-stone-700">
+              <li class="italic text-stone-400">No topics pitched yet — add yours above!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
       <!-- VENUE DESCRIPTIONS -->
       <div class="prose prose-stone max-w-none text-stone-700 leading-relaxed space-y-6 text-sm sm:text-base">
         <div class="p-6 bg-amber-50/40 border border-amber-200 rounded-xl space-y-2">
@@ -275,6 +346,8 @@
 
   <script src="audio.js"></script>
   <script>
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyo7BfXSXJvpB_BKqx95ZUu_NoOioi_0ZITwbJ-zfUtJ3tvCFNzq8rJoZyRK_LZqSx6hQ/exec';
+
     function toggleSection(id) {
       if (typeof playSwish === 'function') playSwish();
       const sec = document.getElementById('section-' + id);
@@ -299,7 +372,6 @@
         selectEl.value = locationKey;
       }
 
-      // If a previous confirmation message was shown, reveal the form again
       if (rsvpFormEl && rsvpFormEl.classList.contains('hidden')) {
         rsvpFormEl.classList.remove('hidden');
         const submitBtn = rsvpFormEl.querySelector('button[type="submit"]');
@@ -353,6 +425,83 @@
       return { start, end };
     }
 
+    function getISODate(d) {
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }
+
+    function renderLiveTally(data) {
+      if (!data || !data.machynlleth || !data['london-hoxton']) return;
+
+      const machCount = data.machynlleth.count || 0;
+      const lonCount = data['london-hoxton'].count || 0;
+      const maxScale = Math.max(12, machCount, lonCount);
+
+      document.getElementById('count-machynlleth').textContent = `${machCount} ${machCount === 1 ? 'seat' : 'seats'}`;
+      document.getElementById('count-london').textContent = `${lonCount} ${lonCount === 1 ? 'seat' : 'seats'}`;
+
+      document.getElementById('bar-machynlleth').style.width = `${Math.round((machCount / maxScale) * 100)}%`;
+      document.getElementById('bar-london').style.width = `${Math.round((lonCount / maxScale) * 100)}%`;
+
+      if (data.sessionDate) {
+        const parsed = new Date(data.sessionDate + 'T18:30:00');
+        document.getElementById('tally-date-badge').textContent = parsed.toLocaleDateString('en-GB', {
+          weekday: 'short',
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric'
+        });
+      }
+
+      renderTopicList('topics-machynlleth', data.machynlleth.topics || [], 'border-red-400');
+      renderTopicList('topics-london', data['london-hoxton'].topics || [], 'border-amber-400');
+    }
+
+    function renderTopicList(elementId, topics, accentClass) {
+      const ul = document.getElementById(elementId);
+      if (!ul) return;
+      ul.innerHTML = '';
+
+      if (!topics.length) {
+        const emptyLi = document.createElement('li');
+        emptyLi.className = 'italic text-stone-400';
+        emptyLi.textContent = 'No topics pitched yet — add yours above!';
+        ul.appendChild(emptyLi);
+        return;
+      }
+
+      topics.forEach((topicText) => {
+        const li = document.createElement('li');
+        li.className = `pl-2.5 border-l-2 ${accentClass} text-stone-800 leading-snug`;
+        li.textContent = `“${topicText}”`;
+        ul.appendChild(li);
+      });
+    }
+
+    async function fetchLiveTally() {
+      const { start } = getNextSessionDates(sessionDetails['machynlleth']);
+      document.getElementById('tally-date-badge').textContent = start.toLocaleDateString('en-GB', {
+        weekday: 'short',
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+      });
+
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.startsWith('YOUR_')) return;
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL);
+        if (res.ok) {
+          const data = await res.json();
+          renderLiveTally(data);
+        }
+      } catch (err) {
+        console.warn('Could not load live tally:', err);
+      }
+    }
+
+    fetchLiveTally();
+
     const rsvpForm = document.getElementById('rsvp-form');
     const confirmationBox = document.getElementById('rsvp-confirmation');
     const confirmationText = document.getElementById('confirmation-text');
@@ -370,19 +519,41 @@
       chosenSessionKey = formData.get('session');
       const sessionInfo = sessionDetails[chosenSessionKey];
       const attendeeName = formData.get('name');
+      const attendeeEmail = formData.get('email');
+      const topicIdea = formData.get('message') || '';
 
-      formData.set('session', sessionInfo.title);
+      const { start, end } = getNextSessionDates(sessionInfo);
+      const sessionISO = getISODate(start);
+
+      formData.set('session', `${sessionInfo.title} (${sessionISO})`);
 
       try {
-        const response = await fetch('https://api.web3forms.com/submit', {
+        const web3Promise = fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           body: formData
-        });
-        const result = await response.json();
+        }).then(r => r.json());
 
-        if (result.success) {
+        let sheetPromise = Promise.resolve(null);
+        if (APPS_SCRIPT_URL && !APPS_SCRIPT_URL.startsWith('YOUR_')) {
+          sheetPromise = fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              sessionDate: sessionISO,
+              venue: chosenSessionKey,
+              name: attendeeName,
+              email: attendeeEmail,
+              topic: topicIdea
+            })
+          }).then(r => r.json()).catch(() => null);
+        }
+
+        const [web3Result, updatedTally] = await Promise.all([web3Promise, sheetPromise]);
+
+        if (web3Result && web3Result.success) {
           if (typeof playWoop === 'function') playWoop();
-          const { start, end } = getNextSessionDates(sessionInfo);
+          if (updatedTally) renderLiveTally(updatedTally);
+
           const dateString = start.toLocaleDateString('en-GB', {
             weekday: 'long',
             day: 'numeric',
