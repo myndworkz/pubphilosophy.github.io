@@ -3,115 +3,360 @@ body {
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
-    text-align: center;
     background-color: #f9f9f9;
     color: #333;
+    line-height: 1.6;
 }
 
-/* Header Styles */
+/* Global Padding */
+.container, header, .navbar, footer, .events-section, .splash, .about-section {
+    padding: 0 1in;
+    box-sizing: border-box;
+}
+
+.text-box {
+    text-align: left;
+    margin-bottom: 2em;
+}
+
+.text-box h2 {
+    color: #d62828;
+    font-size: 1.8rem;
+    margin-bottom: 0.5em;
+}
+
+.text-box p {
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+/* Header */
 header {
-    padding: 2em 0;
+    text-align: center;
     background-color: #d62828;
-    color: #fff;
+    color: white;
+    padding: 1.5em 0;
 }
 
 header h1 {
-    font-size: 2.5em;
-    margin: 0.5em 0;
+    margin: 0;
+    font-size: 2.5rem;
 }
 
 header p {
-    font-size: 1.2em;
     margin: 0;
+    font-size: 1.2rem;
+    font-style: italic;
 }
 
-/* Carousel Styles */
-#carousel {
-    margin: 2em auto;
+/* Navigation Bar */
+.navbar {
+    background-color: #333;
+    padding: 0.5em 0;
 }
 
-#carousel h2 {
-    font-size: 2em;
-    color: #d62828;
-    margin-bottom: 1em;
-}
-/* Universal Image Container for All Future Inserts */
-.image-container {
-    width: 400px; /* Twice the size of the previous container */
-    height: 400px; /* Maintain aspect ratio */
-    margin: 0 auto 1em; /* Center the container */
-    overflow: hidden; /* Ensure the image fits within the box */
-    border-radius: 10px; /* Optional: Rounded corners for aesthetics */
-    background-color: #f4f4f4; /* Optional: Background color */
+.navbar ul {
     display: flex;
-    align-items: center;
     justify-content: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 1em;
 }
 
-.image-container img {
-    width: 100%; /* Scale the image to fit the container */
-    height: 100%;
-    object-fit: cover; /* Maintain aspect ratio and cover the box */
+.navbar ul li a {
+    display: inline-block;
+    text-decoration: none;
+    padding: 0.5em 1em;
+    border-radius: 5px;
+    color: white;
+    background-color: #444;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-.carousel-container {
-    position: relative;
+.navbar ul li a:hover {
+    background-color: white;
+    color: #444;
+}
+
+.hero {
     width: 100%;
-    max-width: 800px;
-    margin: 0 auto;
+    text-align: center;
+    margin-bottom: 2em;
+}
+
+.hero-image {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.oval-image {
+    width: 120px;
+    height: 160px;
+    border-radius: 50%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    object-fit: cover;
+}
+
+.image-container {
+    max-width: 600px;
+    margin: 2em auto;
+    border-radius: 10px;
     overflow: hidden;
-}
-
-.carousel {
-    display: flex;
-    transition: transform 0.5s ease-in-out;
-}
-
-.carousel-item {
-    min-width: 100%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     text-align: center;
 }
 
-.carousel-item img {
-    width: 80px;
+.image-container img {
+    width: 100%;
     height: auto;
-    margin-bottom: 0.5em;
+    object-fit: cover;
+}
+
+.inset-image {
+    max-width: 200px;
     border-radius: 50%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
-.carousel-item p {
-    font-size: 1.1em;
-    color: #333;
+/* Splash Buttons Centered */
+.button-container {
+    display: flex;
+    justify-content: center;
+    gap: 1.5em;
+    margin-bottom: 2em;
 }
 
-.carousel-control {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background: rgba(0, 0, 0, 0.5);
+.button-container a {
+    display: inline-block;
+    padding: 0.8em 1.5em;
+    background-color: #d62828;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+.button-container a:hover {
+    background-color: #b22222;
+}
+
+/* Events Section */
+.events-container {
+    background-color: #000;
+    padding: 2em;
+    text-align: center;
+    border-radius: 10px;
     color: #fff;
-    border: none;
-    font-size: 2em;
-    cursor: pointer;
+    max-width: 650px;
+    margin: 2em auto;
+}
+
+.events-container h2 {
+    color: #fff;
+    margin-bottom: 1em;
+}
+
+/* Carousel Buttons */
+.carousel-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1em;
+}
+
+.carousel-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
     padding: 0.5em;
-}
-
-.carousel-control.prev {
-    left: 10px;
-}
-
-.carousel-control.next {
-    right: 10px;
-}
-
-.carousel-control:hover {
-    background: rgba(0, 0, 0, 0.8);
-}
-
-/* Footer Styles */
-footer {
+    border-radius: 5px;
     background-color: #333;
-    color: #fff;
-    padding: 1em 0;
+    color: white;
+    transition: transform 0.2s ease, background-color 0.3s ease;
+    width: 120px;
+}
+
+.carousel-btn:hover {
+    transform: scale(1.08);
+    background-color: #444;
+}
+
+.btn-image {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 0.5em;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.carousel-btn span {
     font-size: 0.9em;
+    color: white;
+    margin-top: 0.3em;
+}
+
+/* RSVP Section */
+.rsvp-container {
+    background-color: #ffffff;
+    border: 2px solid #333;
+    border-radius: 10px;
+    padding: 2em;
+    max-width: 650px;
+    margin: 2em auto;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.rsvp-container h2 {
+    color: #d62828;
+    margin-top: 0;
+    margin-bottom: 0.3em;
+    text-align: center;
+}
+
+.rsvp-container > p {
+    text-align: center;
+    margin-bottom: 1.5em;
+    color: #555;
+}
+
+.form-row {
+    display: flex;
+    gap: 1em;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+.form-group {
+    margin-bottom: 1.2em;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 0.4em;
+    color: #333;
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75em;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    box-sizing: border-box;
+    background-color: #f9f9f9;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #d62828;
+    background-color: #fff;
+}
+
+.rsvp-submit-btn,
+.ics-btn {
+    display: block;
+    width: 100%;
+    padding: 0.9em;
+    background-color: #d62828;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.05rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.rsvp-submit-btn:hover,
+.ics-btn:hover {
+    background-color: #b22222;
+}
+
+.rsvp-confirmation {
+    text-align: center;
+    padding: 1.5em;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    border-left: 5px solid #d62828;
+}
+
+.rsvp-confirmation h3 {
+    color: #d62828;
+    margin-top: 0;
+}
+
+.ics-btn {
+    background-color: #333;
+    margin-top: 1em;
+}
+
+.ics-btn:hover {
+    background-color: #444;
+}
+
+/* Inline Image & Text */
+.image-text-inline {
+    display: flex;
+    align-items: center;
+    gap: 1.5em;
+    margin: 2em 0;
+}
+
+.rectangle-image {
+    width: 240px;
+    height: 320px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    object-fit: cover;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    background-color: #333;
+    color: white;
+    padding: 1em 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .navbar ul {
+        flex-direction: column;
+        gap: 0.5em;
+    }
+
+    .container, header, .navbar, footer, .events-container, .rsvp-container {
+        padding: 1em;
+    }
+
+    .events-container, .rsvp-container {
+        max-width: 90%;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .image-text-inline {
+        flex-direction: column;
+        text-align: center;
+    }
 }
