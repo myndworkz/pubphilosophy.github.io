@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pub Philosophy in Machynlleth</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <h1>Pub Philosophy in Machynlleth</h1>
+        <p><em>Big ideas over a pint in the heart of the Dyfi Valley</em></p>
+    </header>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <ul>
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="#rsvp" class="nav-link">Reserve a Seat</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="text-box" style="margin-top: 2em;">
+            <h2>About the Machynlleth Sessions</h2>
+            <p>
+                Following chapters in London’s Carnaby Street, Hackney, and Geneva, Pub Philosophy has arrived in Machynlleth. No academic background or prior reading is required—just bring curiosity, good humour, and a willingness to test ideas together.
+            </p>
+            <p>
+                <strong>When:</strong> Thursdays, 6:30 PM – 8:00 PM<br>
+                <strong>Where:</strong> Machynlleth (venue details sent upon RSVP)<br>
+                <strong>Cost:</strong> Free (just buy your own drink at the bar)
+            </p>
+        </div>
+
+        <!-- Pre-selected RSVP Section -->
+        <section class="rsvp-section" id="rsvp">
+            <div class="rsvp-container">
+                <h2>Reserve Your Spot for Thursday</h2>
+                <p>Table numbers are kept small so everyone has room to speak. Reserve your seat below.</p>
+
+                <form id="rsvp-form" action="https://api.web3forms.com/submit" method="POST">
+                    <!-- Replace with your actual Web3Forms Access Key -->
+                    <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+                    <input type="hidden" name="subject" value="New Machynlleth Pub Philosophy RSVP">
+                    <input type="hidden" name="session" value="Pub Philosophy — Machynlleth (Thursday 6:30 PM – 8:00 PM)">
+                    <input type="checkbox" name="botcheck" style="display: none;">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="attendee-name">Your Name</label>
+                            <input type="text" id="attendee-name" name="name" placeholder="e.g. Jane Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="attendee-email">Email Address</label>
+                            <input type="email" id="attendee-email" name="email" placeholder="you@example.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="topic-idea">Question or Topic Suggestion (Optional)</label>
+                        <textarea id="topic-idea" name="message" rows="3" placeholder="Any philosophical puzzle you'd like to put on the table?"></textarea>
+                    </div>
+
+                    <button type="submit" class="rsvp-submit-btn">Confirm Thursday RSVP</button>
+                </form>
+
+                <!-- Confirmation & Calendar Download State -->
+                <div id="rsvp-confirmation" class="rsvp-confirmation" hidden>
+                    <h3>See You at the Table!</h3>
+                    <p id="confirmation-text"></p>
+                    <button type="button" id="download-ics-btn" class="ics-btn">Add to Calendar (.ics)</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="button-container">
+            <a href="index.html" class="btn">← Back to All Locations</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Pub Philosophy | Powered by Myndworkz</p>
+    </footer>
+
+    <script>
+        function getNextThursday() {
+            const now = new Date();
+            const start = new Date(now);
+            let daysUntil = (4 - now.getDay() + 7) % 7; // 4 = Thursday
+
+            if (daysUntil === 0 && (now.getHours() > 18 || (now.getHours() === 18 && now.getMinutes() >= 30))) {
+                daysUntil = 7;
+            }
+
+            start.setDate(now.getDate() + daysUntil);
+            start.setHours(18, 30, 0, 0);
+            const end = new Date(start.getTime() + 90 * 60 * 1000); // 8:00 PM
+            return { start, end };
+        }
+
+        const rsvpForm = document.getElementById('rsvp-form');
+        const confirmationBox = document.getElementById('rsvp-confirmation');
+        const confirmationText = document.getElementById('confirmation-text');
+        const downloadIcsBtn = document.getElementById('download-ics-btn');
+
+        rsvpForm.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const submitBtn = rsvpForm.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Reserving...';
+
+            const formData = new FormData(rsvpForm);
+            const attendeeName = formData.get('name');
+
+            try {
+                const response = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.json();
+
+                if (result.success) {
+                    const { start } = getNextThursday();
+                    const dateString = start.toLocaleDateString('en-GB', {
+                        weekday: 'long',
+                        day: 'numeric',
+                        month: 'long',
+                        year: 'numeric'
+                    });
+
+                    rsvpForm.hidden = true;
+                    confirmationText.textContent = `Thanks, ${attendeeName}. You're booked in for Thursday, ${dateString} from 6:30 PM to 8:00 PM.`;
+                    confirmationBox.hidden = false;
+                } else {
+                    alert('Something went wrong sending your RSVP. Please try again.');
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Confirm Thursday RSVP';
+                }
+            } catch (error) {
+                alert('Network error. Please check your connection and try again.');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Confirm Thursday RSVP';
+            }
+        });
+
+        downloadIcsBtn.addEventListener('click', function () {
+            const { start, end } = getNextThursday();
+            const now = new Date();
+
+            const formatLocalICS = (d) => {
+                const pad = (n) => String(n).padStart(2, '0');
+                return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+            };
+
+            const formatUTC = (d) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+
+            const icsContent = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Pub Philosophy//Machynlleth RSVP//EN',
+                'BEGIN:VEVENT',
+                `UID:${Date.now()}@pubphilosophy.uk`,
+                `DTSTAMP:${formatUTC(now)}`,
+                `DTSTART:${formatLocalICS(start)}`,
+                `DTEND:${formatLocalICS(end)}`,
+                'SUMMARY:Pub Philosophy — Machynlleth',
+                'LOCATION:Machynlleth, Powys, Wales',
+                'DESCRIPTION:Pub Philosophy discussion session (6:30 PM – 8:00 PM) hosted by Dr. Bryn Williams.',
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'machynlleth-pub-philosophy.ics';
+            link.click();
+        });
+    </script>
+</body>
+</html>
